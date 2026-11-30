@@ -2,20 +2,31 @@
 
 These are free programs, credits, and infrastructure OGM (Open Game Master, formerly Open Dungeon Master) can apply for. They make the project cheaper and more trustworthy to run: signed releases, faster CI, crash visibility, and more distribution channels. They don't bring in players by themselves.
 
-Last updated 25 Nov 2026. This file is refreshed after each weekly scan.
+Last updated 30 Nov 2026. This file is refreshed after each weekly scan.
 
-**Repo snapshot (25 Nov 2026):** the repos are [`Lebbitheplow/open-game-master`](https://github.com/Lebbitheplow/open-game-master) and [`Lebbitheplow/open-game-master-client`](https://github.com/Lebbitheplow/open-game-master-client) (old `open-dungeon-master` URLs redirect), and the site is [opengamemaster.com](https://opengamemaster.com). The server repo has 91 stars, 42 forks, and 15 contributors. It's MIT-licensed. v0.39.1 (23 Nov) is the latest stable release, with v0.40.1 out as a pre-release on 25 Nov. The latest stable client is 0.30.1, with 0.31.1 as a pre-release. FUNDING.yml lists `Lebbitheplow` and Ko-fi, but there's still no live GitHub Sponsors profile, so the Sponsor button only shows Ko-fi. The Android app is already on [Google Play](https://play.google.com/store/apps/details?id=com.opendungeonmaster.app) under the old package id `com.opendungeonmaster.app`. On the server repo, Lebbi has added the `virtual-tabletop`, `dnd-5e`, `ttrpg`, and `local-llm` topics; `ollama` and `self-hosted` are still missing, and the client repo still has no topics.
+**Repo snapshot (30 Nov 2026):** the repos are [`Lebbitheplow/open-game-master`](https://github.com/Lebbitheplow/open-game-master) and [`Lebbitheplow/open-game-master-client`](https://github.com/Lebbitheplow/open-game-master-client) (old `open-dungeon-master` URLs redirect), and the site is [opengamemaster.com](https://opengamemaster.com). The server repo has 97 stars, 44 forks, and 17 contributors (the count includes bot and agent accounts). It's MIT-licensed. v0.41.0 (28 Nov) is the latest stable release, with v0.42.1 out as a pre-release on 30 Nov. The client repo has 4 stars, 9 forks, and 5 contributors; its latest stable is 0.32.0 (28 Nov), with 0.33.1 as a pre-release. The app now ships French and Spanish UI text. FUNDING.yml lists `Lebbitheplow` and Ko-fi, but there's still no live GitHub Sponsors profile, so the Sponsor button only shows Ko-fi. The Android app is already on [Google Play](https://play.google.com/store/apps/details?id=com.opendungeonmaster.app) under the old package id `com.opendungeonmaster.app`. The server repo has the `virtual-tabletop`, `dnd-5e`, `ttrpg`, and `local-llm` topics; `ollama` and `self-hosted` are still missing, and the client repo still has no topics.
 
 **Naming:** Wizards of the Coast trademarks "Dungeon Master," so the product is now OGM, Open Game Master. The GitHub repos were renamed by 9 Nov. Any program form already filed under the ODM name or old URLs should be updated.
 
 ## Fix first: no LICENSE file in the client repo
 
-`open-game-master-client` has no LICENSE file (still missing on 25 Nov). `package.json` says MIT, but GitHub shows no license, and SignPath and the Android repos check for one.
+`open-game-master-client` has no LICENSE file (still missing on 30 Nov). `package.json` says MIT, but GitHub shows no license, and SignPath and the Android repos check for one.
 
 1. Add an MIT LICENSE file to the client repo, matching `package.json`.
-2. Stop shipping duplicate release assets under the old `open-dungeon-master-client` name. These still appear on current releases, including v0.31.1.
+2. Stop shipping duplicate release assets under the old `open-dungeon-master-client` name. These still appear on current releases, including v0.32.0.
 3. Check whether the `odm://` link scheme should change with the rename. It is still registered in `electron-builder.yml`.
-4. Update [opengamemaster.com/download](https://opengamemaster.com/download/) and the homepage. They still point at client v0.24.0 and server v0.33.0, while stable is client 0.30.1 and server 0.39.1. This also matters for a winget submission, because reviewers may check the official site.
+4. ~~Update the download page~~ Done: by 30 Nov, [opengamemaster.com/download](https://opengamemaster.com/download/) points at client v0.32.0 and server v0.41.0, the current stable releases.
+
+## New on 30 Nov
+
+| Program | What we get | What it needs | Who acts |
+|---|---|---|---|
+| [Microsoft Store, free individual developer account](https://learn.microsoft.com/en-us/windows/apps/publish/whats-new-individual-developer) | A Microsoft Store listing for the Windows client. Since the new flow, individual developers pay no registration fee (the $19 fee is waived). | Sign up at [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com) with a government ID and selfie. There are [two ways to submit](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements). The current NSIS `.exe` is allowed, but it must be signed by a trusted CA (SignPath would cover that), install silently, and sit at a versioned URL. An MSIX package (electron-builder's `appx` target) is signed by Microsoft for free, so it gets around the unsigned-installer problem for this channel. | Lebbi, as publisher (the ID check is personal) |
+| [Snap Store](https://documentation.ubuntu.com/snapcraft/stable/how-to/publishing/register-a-snap/) | A listing in Ubuntu's App Center and the Snap Store, the default store on Ubuntu | A free Ubuntu One account, then register a name (`open-game-master` has no public snap yet) and add electron-builder's [`snapcraft` target](https://github.com/electron-userland/electron-builder/blob/master/website/docs/snap.md) (core24). The client's updater already recognises snap installs (`src/main/updater.ts`), so most of the work is the build target and confinement testing (gamepad and GPU access). | Lebbi registers the name. Anyone can do the build target by PR. |
+| [Free GitHub arm64 runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Free, unlimited arm64 Linux (`ubuntu-24.04-arm`) and Windows on Arm (`windows-11-arm`) runners for public repos | The Docker image is built for amd64 only, because building it for arm64 under QEMU "would take most of the hour" (`docker-publish.yml`). A native arm64 job, merged into one multi-arch manifest, would give Raspberry Pi, Apple Silicon, and Ampere hosts a ready-made image. `windows-11-arm` could also build a native Windows-on-Arm client. No application is needed. | Any contributor, by PR. Lebbi decides. |
+| [awesome-dnd (flamableconcrete)](https://github.com/flamableconcrete/awesome-dnd) | A spot in the "AI Game Masters" section of a 308-star D&D awesome list | One resource per PR, in the format `- [Name](link) - Short, factual description.` Disclose your connection to the project (self-promotion is allowed if you say so) and describe the AI features ([CONTRIBUTING](https://github.com/flamableconcrete/awesome-dnd/blob/main/CONTRIBUTING.md)). Expect slow review: there's one maintainer, and the last PR merge was on 25 Jul 2026. The maintainer did edit the README directly on 3 Nov. 62 PRs were open on 30 Nov. | Albert or Lebbi |
+| [opensourcealternative.to](https://www.opensourcealternative.to/submit) | A listing as an open-source, self-hosted alternative to a proprietary tool such as Roll20 | The free route is a form plus a waitlist of 6+ months. Paid 48-hour review ($29) is optional and not recommended. The project has to be open source, actively maintained, and self-hosted, and OGM is all three. | Albert or Lebbi |
+| [TestMu AI (formerly LambdaTest) Open Source Program](https://www.testmuai.com/open-source/) | Free licences for testing on 5,000+ real browsers and devices | An OSI licence, a public repo, active development, and a README. It overlaps TestingBot and BrowserStack, so pick one. The page lists projects "created in or receiving significant contributions from India" under "Projects we support". Whether that's a requirement or a focus is unclear (unverified). | Lebbi |
 
 ## New on 25 Nov
 
@@ -32,7 +43,7 @@ Last updated 25 Nov 2026. This file is refreshed after each weekly scan.
 
 | Program | What we get | What it needs | Who acts |
 |---|---|---|---|
-| [Ollama Community Integrations](https://github.com/ollama/ollama#community-integrations) | A one-line listing in Ollama's README, a list local-AI users read. OGM already supports Ollama, LM Studio, llama.cpp, and vLLM. | A pull request adding one line, probably under "Productivity & Apps" or "Desktop". The README says "Want to add your project? Open a pull request." Still not listed as of 25 Nov. | Albert or Lebbi |
+| [Ollama Community Integrations](https://github.com/ollama/ollama#community-integrations) | A one-line listing in Ollama's README, a list local-AI users read. OGM already supports Ollama, LM Studio, llama.cpp, and vLLM. | A pull request adding one line, probably under "Productivity & Apps" or "Desktop". Lebbi opened [ollama/ollama#19728](https://github.com/ollama/ollama/pull/19728) on 16 Nov. It was still open with no review as of 30 Nov. | Albert or Lebbi |
 | GitHub topics | Shows up when people browse topics like [virtual-tabletop](https://github.com/topics/virtual-tabletop) | By 25 Nov the server repo has `virtual-tabletop`, `dnd-5e`, `ttrpg`, and `local-llm`. Still missing: `ollama` and `self-hosted`. The client repo still has no topics; add `android` there too. | Lebbi, as repo admin |
 | [Groupfinder library](https://groupfinder.gg/library/about) | A free, editor-reviewed entry page in a tabletop directory for systems and tools | One form, a person reviews it, no fee. Anyone can submit. The maintainer can claim the entry later. | Albert submits, Lebbi claims |
 | [Kilo Open Source Sponsorship](https://kilo.ai/oss) | Seed tier for smaller projects: 5 Enterprise seats plus AI code reviews on public pull requests | Apply. Kilo picks the tier. Accepted projects agree that Kilo can feature them in its marketing. It overlaps with Greptile, so pick one. | Lebbi |
@@ -43,7 +54,7 @@ Last updated 25 Nov 2026. This file is refreshed after each weekly scan.
 | Program | What we get | What it needs | Who acts |
 |---|---|---|---|
 | [Neon Open Source Program](https://neon.com/programs/open-source) | A monthly cash sponsorship for a six-month renewable term, paid through GitHub Sponsors, plus optional Neon and AI Gateway credits up to $5k each. The project doesn't need to use Neon. | An OSI license, active development, and a live GitHub Sponsors profile. In return, a labeled Neon logo in one place, such as the README. | Lebbi, after turning on GitHub Sponsors |
-| [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md) listing | A spot in the Games section of the main self-hosted software list, which fits the Docker server | First release must be more than four months old. Ours was 25 Jul, so it qualifies from 26 Nov. Working install instructions. | Albert or Lebbi opens the PR on or after 26 Nov |
+| [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md) listing | A spot in the Games section of the main self-hosted software list, which fits the Docker server | First release must be more than four months old. Ours was 25 Jul, so it qualifies as of 26 Nov. Working install instructions. No PR as of 30 Nov. | Albert or Lebbi opens the PR now |
 
 ## Distribution (added 2 Nov)
 
@@ -72,21 +83,22 @@ Last updated 25 Nov 2026. This file is refreshed after each weekly scan.
 
 | Program | What we get | Status | Who acts |
 |---|---|---|---|
-| GitHub Actions macOS runners | Free macOS CI for public repos | CI runs on Linux and Windows only. It needs a macOS smoke-test workflow. | Any contributor, by PR |
+| GitHub Actions macOS runners | Free macOS CI for public repos | Partly in use: the client release builds on `macos-latest` and `macos-15-intel`, and the server's addon audit runs on macOS. There's still no macOS smoke test on PRs. | Any contributor, by PR |
 | GitHub Sponsors | Recurring donations, and it unlocks the Neon program above | FUNDING.yml is set up, but there's no live Sponsors profile | Lebbi turns it on |
-| [Codex for Open Source](https://openai.com/index/codex-for-open-source/) | ChatGPT Pro, Codex access, and API credits | Open to apply now | Lebbi |
-| [Codex Open Source Fund](https://openai.com/form/codex-open-source-fund/) | Up to $25k in API credits | Separate form, open on a rolling basis | Lebbi |
+| [Codex for Open Source](https://developers.openai.com/community/codex-for-oss) | Six months of ChatGPT Pro with Codex, API credits from the Codex Open Source Fund, and conditional Codex Security access | One form now covers everything: [openai.com/form/codex-for-oss](https://openai.com/form/codex-for-oss/), reviewed on a rolling basis. The old announcement link is dead (404 on 30 Nov). The fund's API credits are now part of this form, so a separate fund application is no longer needed. | Lebbi (or Albert can nominate him) |
 | TestingBot / BrowserStack OSS | Free testing on real devices and browsers | Usually requires a README mention | Albert drafts, Lebbi submits |
 
 ## Hold for later
 
 - **Homebrew Cask:** the star and fork counts would be enough for a third-party submission, but Mac builds are only ad hoc signed (`identity: "-"` in `electron-builder.yml`) with no Apple Developer identity, so they would fail Homebrew's Gatekeeper checks. Revisit after notarization.
-- **Anthropic Claude for Open Source:** now six months of Claude Ultra. The route that fits us still needs 20 outside contributors with merged PRs in the last 12 months. On 25 Nov the repo had 15 contributors in total, including bots.
+- **Anthropic Claude for Open Source:** now six months of Claude Ultra. The route that fits us still needs 20 outside contributors with merged PRs in the last 12 months. On 30 Nov the repo had 17 contributors in total, including bot and agent accounts.
 - **AMD AI Developer Program:** $100 in GPU credits. Worth it once AMD GPU testing is real work.
 - **MacStadium Open Source:** waitlist only.
+- **FLOSS/fund (Zerodha):** $10k to $100k a year, applied for with a `funding.json` manifest. Its [FAQ](https://floss.fund/faq/) says "very new projects or projects with minimal usage are not considered for the time being", so it doesn't fit yet.
+- **NGI Zero Commons Fund:** its final call closed on 1 Jun 2026. The only NLnet call still open is the 3 Jan 2027 deadline below.
 - **GitHub Secure Open Source Fund:** a weak fit for a young end-user app at our size.
 - **Hugging Face ZeroGPU:** needs a hosted demo on Spaces first.
-- **NLnet Restack (2nd call):** grants of 5k to 50k euro, deadline 3 Jan 2027. It funds open internet infrastructure, so a game app is a weak fit.
-- **Weblate Libre / Crowdin for Open Source:** free translation hosting. The server now has a French UI catalog in the repo (`src/lib/i18n/`), so this is closer than it was, but it still waits until we want community translators and a proper translation workflow.
+- **NLnet Restack (2nd call):** grants of 5k to 50k euro, deadline 3 Jan 2027 (still listed on 30 Nov). It funds open internet infrastructure, so a game app is a weak fit.
+- **Weblate Libre / Crowdin for Open Source:** free translation hosting. The app now ships French and Spanish (Spanish menus and rulebook in v0.41.0, more French and Spanish in v0.42.x). With two languages already in, this is the closest it has been. [Tolgee](https://tolgee.io/pricing) also offers a free plan for open source by email request. It still waits until we want community translators and a proper translation workflow.
 
 Creator and streamer outreach is on hold until the app is more polished. Issue [#562](https://github.com/Lebbitheplow/open-game-master/issues/562) on the main repo tracks the star request. The in-app GitHub link fix shipped in client 0.22.0; Lebbi has put the star ask on hold while deciding how to ask.
