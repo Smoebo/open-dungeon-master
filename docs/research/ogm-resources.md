@@ -45,7 +45,6 @@ Last updated 30 Nov 2026. This file is refreshed after each weekly scan.
 |---|---|---|---|
 | [Ollama Community Integrations](https://github.com/ollama/ollama#community-integrations) | A one-line listing in Ollama's README, a list local-AI users read. OGM already supports Ollama, LM Studio, llama.cpp, and vLLM. | A pull request adding one line, probably under "Productivity & Apps" or "Desktop". Lebbi opened [ollama/ollama#19728](https://github.com/ollama/ollama/pull/19728) on 16 Nov. It was still open with no review as of 30 Nov. | Albert or Lebbi |
 | GitHub topics | Shows up when people browse topics like [virtual-tabletop](https://github.com/topics/virtual-tabletop) | As of 30 Nov the server repo has `virtual-tabletop`, `dnd-5e`, `ttrpg`, and `local-llm`. Still missing: `ollama` and `self-hosted`. The client repo still has no topics; add `android` there too. | Lebbi, as repo admin |
-| [Groupfinder library](https://groupfinder.gg/library/about) | A free, editor-reviewed entry page in a tabletop directory for systems and tools | One form, a person reviews it, no fee. Anyone can submit. The maintainer can claim the entry later. | Albert submits, Lebbi claims |
 | [Kilo Open Source Sponsorship](https://kilo.ai/oss) | Seed tier for smaller projects: 5 Enterprise seats plus AI code reviews on public pull requests | Apply. Kilo picks the tier. Accepted projects agree that Kilo can feature them in its marketing. It overlaps with Greptile, so pick one. | Lebbi |
 | [Ona for Open Source](https://ona.com/open-source) | Up to $200 a month in credits per person for background coding agents | Maintainers or core contributors of an "active, well-established" project apply with their GitHub profile. Credits depend on how much each person contributes. | Lebbi and Albert, each on their own |
 
@@ -87,6 +86,14 @@ Last updated 30 Nov 2026. This file is refreshed after each weekly scan.
 | GitHub Sponsors | Recurring donations, and it unlocks the Neon program above | FUNDING.yml is set up, but there's no live Sponsors profile | Lebbi turns it on |
 | [Codex for Open Source](https://developers.openai.com/community/codex-for-oss) | Six months of ChatGPT Pro with Codex, API credits from the Codex Open Source Fund, and conditional Codex Security access | One form now covers everything: [openai.com/form/codex-for-oss](https://openai.com/form/codex-for-oss/), reviewed on a rolling basis. The old announcement link is dead (404 on 30 Nov). The developer page now gives out Codex Open Source Fund credits through this form. The old fund form URL still loads, but this form looks like the main way in now (that last part is our reading, not something OpenAI states). | Lebbi (or Albert can nominate him) |
 | TestingBot / BrowserStack OSS | Free testing on real devices and browsers | Usually requires a README mention | Albert drafts, Lebbi submits |
+
+## Already done / already listed
+
+Checked before suggesting anything new. Items here are done and are not repeated as new finds.
+
+| What | Status |
+|---|---|
+| [Groupfinder library](https://groupfinder.gg/library/about) | OGM has been listed for weeks (Lebbi confirmed, 30 Nov) |
 
 ## Hold for later
 
